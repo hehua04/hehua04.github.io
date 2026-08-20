@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>hehua04 · BG2FZJ</title>
+<style>
+  :root {
+    --bg: #0b1026;
+    --fg: #e8ecff;
+    --muted: #8b93b8;
+    --accent: #6c8cff;
+    --accent2: #ff6cab;
+    --card: rgba(255, 255, 255, 0.04);
+    --card-border: rgba(255, 255, 255, 0.08);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--fg);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+  canvas#stars {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 72px 24px 48px;
+  }
+  .hero { text-align: center; padding: 40px 0 56px; }
+  .avatar {
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    margin: 0 auto 24px;
+    background: conic-gradient(from 0deg, var(--accent), var(--accent2), var(--accent));
+    padding: 4px;
+    box-shadow: 0 0 40px rgba(108, 140, 255, 0.35);
+    animation: spin 12s linear infinite;
+  }
+  .avatar img { width: 100%; height: 100%; border-radius: 50%; background: var(--bg); object-fit: cover; display: block; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .name {
+    font-size: clamp(2rem, 6vw, 3rem);
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .callsign { margin-top: 8px; font-size: 1.25rem; color: var(--muted); letter-spacing: 2px; }
+  .typewriter {
+    display: inline-block;
+    border-right: 2px solid var(--accent);
+    padding-right: 2px;
+    animation: blink 0.8s step-end infinite;
+  }
+  @keyframes blink { 50% { border-color: transparent; } }
+  .badges { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+  .badge {
+    padding: 6px 14px;
+    border: 1px solid var(--card-border);
+    background: var(--card);
+    border-radius: 999px;
+    font-size: 0.9rem;
+    color: var(--fg);
+  }
+  h2 {
+    font-size: 1.4rem;
+    margin: 48px 0 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h2::before { content: ""; width: 24px; height: 3px; border-radius: 2px; background: linear-gradient(90deg, var(--accent), var(--accent2)); }
+  p.intro { color: #c9d0f5; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .card:hover { transform: translateY(-4px); border-color: rgba(108, 140, 255, 0.4); box-shadow: 0 8px 30px rgba(108, 140, 255, 0.12); }
+  .card h3 { font-size: 1.05rem; margin-bottom: 6px; color: #fff; }
+  .card p { font-size: 0.92rem; color: var(--muted); }
+  .tag { font-size: 0.72rem; color: var(--accent2); font-weight: 600; margin-top: 8px; display: inline-block; }
+  .links { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 40px; }
+  .links a {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 22px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 600;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    color: #fff;
+    box-shadow: 0 4px 20px rgba(108, 140, 255, 0.3);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .links a:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(108, 140, 255, 0.5); }
+  .links a.ghost { background: transparent; border: 1px solid var(--card-border); box-shadow: none; }
+  footer { text-align: center; margin-top: 64px; color: var(--muted); font-size: 0.9rem; }
+  .sign { font-family: "Courier New", monospace; letter-spacing: 1px; color: var(--accent); }
+  @media (prefers-reduced-motion: reduce) {
+    .avatar { animation: none; }
+    canvas#stars { display: none; }
+  }
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas>
+<div class="wrap">
+  <header class="hero">
+    <div class="avatar"><img src="https://avatars.githubusercontent.com/u/74490636?v=4" alt="avatar"></div>
+    <div class="name">hehua04</div>
+    <div class="callsign">DE BG2FZJ · 73</div>
+    <div class="typewriter" id="typewriter"></div>
+    <div class="badges">
+      <span class="badge">📡 业余无线电</span>
+      <span class="badge">📚 英语专业</span>
+      <span class="badge">🛠 MediaWiki</span>
+      <span class="badge">🤖 Wiki Bot</span>
+      <span class="badge">🎬 影音工具</span>
+    </div>
+  </header>
+
+  <h2>关于我</h2>
+  <p class="intro">
+    我毕业于东北林业大学（NEFU），主修英语。虽然不是专业开发者，但一直在自学编程，
+    希望能为开源项目提交 issue、贡献 PR。
+  </p>
+  <p class="intro" style="margin-top:12px">
+    我是一名业余无线电爱好者，呼号 <strong>BG2FZJ</strong>，常驻 2 米波段，期待与你通联。
+  </p>
+
+  <h2>正在做的事</h2>
+  <p class="intro">在 <strong>Postal Wiki</strong> 上维护词条与文件分类，写了些 pywikibot 小脚本自动化整理工作。</p>
+
+  <h2>项目</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Hehuabot</h3>
+      <p>Postal Wiki 的维护机器人，批量处理分类、模板、引用与文件整理。</p>
+      <span class="tag">Python · pywikibot</span>
+    </div>
+    <div class="card">
+      <h3>hoyolab-auto-sign</h3>
+      <p>自动领取米游社每日签到奖励的轻量脚本。</p>
+      <span class="tag">JavaScript · 原神 / 崩坏</span>
+    </div>
+    <div class="card">
+      <h3>MediaWiki 周边</h3>
+      <p>InPageEdit、MoeSkin、pw-homepage 等 MediaWiki 生态项目的贡献与维护。</p>
+      <span class="tag">JavaScript · Less · Vue</span>
+    </div>
+  </div>
+
+  <h2>爱好</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>业余无线电</h3>
+      <p>GridTracker、tqsl（LoTW 日志）、Fldigi 等 HAM 软件折腾。</p>
+      <span class="tag">BG2FZJ</span>
+    </div>
+    <div class="card">
+      <h3>影音制作</h3>
+      <p>ShanaEncoder、MKVToolNix、字幕对齐、Whisper 本地转写等工具。</p>
+      <span class="tag">FFmpeg · AI</span>
+    </div>
+    <div class="card">
+      <h3>维基百科</h3>
+      <p>参与词条编写与维护，从哈尔滨本地条目到语言文学内容。</p>
+      <span class="tag">MediaWiki</span>
+    </div>
+  </div>
+
+  <div class="links">
+    <a href="https://github.com/hehua04" target="_blank" rel="noopener">GitHub</a>
+    <a class="ghost" href="https://hehua04.github.io/privacy.html">隐私政策</a>
+  </div>
+
+  <footer>
+    <p class="sign">73 de BG2FZJ &middot; 2026</p>
+  </footer>
+</div>
+
+<script>
+  const phrases = [
+    'Hello World!',
+    'こんにちは / 안녕하세요 / 你好',
+    'CQ CQ CQ, this is BG2FZJ calling.',
+    '73!'
+  ];
+  const el = document.getElementById('typewriter');
+  let p = 0, i = 0, deleting = false;
+  function type() {
+    const cur = phrases[p];
+    if (!deleting) {
+      el.textContent = cur.slice(0, ++i);
+      if (i === cur.length) { deleting = true; setTimeout(type, 2000); return; }
+      setTimeout(type, 90);
+    } else {
+      el.textContent = cur.slice(0, --i);
+      if (i === 0) { deleting = false; p = (p + 1) % phrases.length; setTimeout(type, 400); return; }
+      setTimeout(type, 40);
+    }
+  }
+  type();
+
+  const cvs = document.getElementById('stars');
+  const ctx = cvs.getContext('2d');
+  let W, H, stars = [];
+  function resize() {
+    W = cvs.width = window.innerWidth;
+    H = cvs.height = window.innerHeight;
+    stars = Array.from({length: 140}, () => ({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      r: Math.random() * 1.6 + 0.2,
+      s: Math.random() * 0.4 + 0.05,
+      hue: Math.random() * 60 + 220
+    }));
+  }
+  resize();
+  window.addEventListener('resize', resize);
+  (function draw() {
+    ctx.clearRect(0, 0, W, H);
+    for (const s of stars) {
+      s.y -= s.s;
+      if (s.y < -2) { s.y = H + 2; s.x = Math.random() * W; }
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fillStyle = `hsla(${s.hue}, 90%, 80%, ${0.4 + Math.random() * 0.4})`;
+      ctx.fill();
+    }
+    requestAnimationFrame(draw);
+  })();
+</script>
+</body>
+</html>
