@@ -93,6 +93,10 @@
   .card:hover { transform: translateY(-4px); border-color: rgba(108, 140, 255, 0.4); box-shadow: 0 8px 30px rgba(108, 140, 255, 0.12); }
   .card h3 { font-size: 1.05rem; margin-bottom: 6px; color: #fff; }
   .card p { font-size: 0.92rem; color: var(--muted); }
+  .card h3 a { color: #fff; text-decoration: none; border-bottom: 1px solid rgba(108, 140, 255, 0.35); }
+  .card h3 a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  .card .more { display: block; margin-top: 6px; font-size: 0.85rem; color: var(--accent); text-decoration: none; }
+  .card .more:hover { text-decoration: underline; }
   .tag { font-size: 0.72rem; color: var(--accent2); font-weight: 600; margin-top: 8px; display: inline-block; }
   .links { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 40px; }
   .links a {
@@ -166,6 +170,12 @@
     <h3>MediaWiki 周边</h3>
     <p>InPageEdit、MoeSkin、pw-homepage 等 MediaWiki 生态项目，主要是在使用与零星贡献。</p>
     <span class="tag">fork · JavaScript · Less · Vue</span>
+  </div>
+  <div class="card">
+    <h3><a href="https://endub.cc/" target="_blank" rel="noopener">米哈游英配数据库</a></h3>
+    <p>原神、崩坏：星穹铁道、绝区零的角色与英文配音演员对照库：按角色查英配，按演员反查跨游戏作品。</p>
+    <span class="tag">静态站 · JavaScript · Cloudflare Pages</span>
+    <a class="more" href="https://endub.cc/" target="_blank" rel="noopener">endub.cc ↗</a>
   </div>
 
   <h2>爱好</h2>
